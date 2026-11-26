@@ -1,0 +1,26 @@
+from ..exercise import Ex
+
+EXERCISES = [
+    Ex("5.1", "SELECT name, city FROM customers WHERE country = 'Germany'"),
+    Ex("5.2", "SELECT id, order_date, status FROM orders WHERE status <> 'delivered'"),
+    Ex("5.3", "SELECT name, price FROM products WHERE price >= 49 AND discontinued = 0"),
+    Ex("5.4", "SELECT name FROM customers WHERE country = 'UK' AND city = 'Leeds'"),
+    Ex("5.5", "SELECT id, status FROM orders WHERE status = 'pending' OR status = 'shipped'"),
+    Ex("5.6", "SELECT name, price, discontinued FROM products WHERE (category_id = 2 OR category_id = 5) AND price > 15",
+       hint="Without parentheses AND binds tighter than OR: (a OR b) AND c."),
+    Ex("5.7", "SELECT name, country FROM customers WHERE country NOT IN ('UK', 'USA')"),
+    Ex("5.8", "SELECT name, city FROM customers WHERE city IN ('Dublin', 'Berlin', 'Boston')"),
+    Ex("5.9", "SELECT id, name, category_id FROM products WHERE category_id NOT IN (1, 2, 3)"),
+    Ex("5.10", "SELECT name, price FROM products WHERE price BETWEEN 14 AND 29.99", hint="BETWEEN includes both ends."),
+    Ex("5.11", "SELECT id, product_id, rating FROM reviews WHERE created_at BETWEEN '2025-01-01' AND '2025-12-31'"),
+    Ex("5.12", "SELECT name FROM customers WHERE name LIKE 'M%'", hint="% stands for any number of characters."),
+    Ex("5.13", "SELECT name FROM products WHERE name LIKE '%ro%'", hint="Put % on both sides to match anywhere."),
+    Ex("5.14", "SELECT name FROM customers WHERE name LIKE '%Smith' AND country <> 'UK'"),
+    Ex("5.15", "SELECT name FROM products WHERE description IS NULL", hint="NULL is tested with IS NULL, not = NULL."),
+    Ex("5.16", "SELECT name, city, phone FROM customers WHERE country = 'UK' AND phone IS NOT NULL"),
+    Ex("5.17", "SELECT id, product_id FROM reviews WHERE comment IS NOT NULL AND rating <= 2"),
+    Ex("5.18", "SELECT DISTINCT country FROM customers", hint="SELECT DISTINCT removes repeated rows."),
+    Ex("5.19", "SELECT DISTINCT status FROM orders"),
+    Ex("5.20", "SELECT DISTINCT city FROM customers WHERE country IN ('UK', 'Ireland')"),
+    Ex("5.21", "SELECT DISTINCT rating FROM reviews WHERE comment IS NOT NULL"),
+]
